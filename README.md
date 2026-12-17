@@ -2,6 +2,8 @@
 
 A website for a barbershop or salon where clients book themselves: service, barber, day and free time, in under a minute. The owner sees every booking on a day board.
 
+**Live demo:** https://un18716197159.github.io/barber-booking/
+
 ![Blade Room](screenshot.jpg)
 
 ## Features
