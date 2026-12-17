@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blade Room barbers</title>
+<meta name="claude:search" content="A ready-made website for a barbershop with online booking. Visitors pick a service, a barber, a day and a free time slot, leave a name and phone, and get a booking code; the owner sees all bookings by day. Bone white page with black type and barber-pole red, condensed poster lettering, like a modern barbershop or salon booking site.">
+<meta name="description" content="Book a haircut or beard trim online in under a minute.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8102e'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff'/%3E%3Cpath d='M9 10l14-4v5L9 15zM9 19l14-4v5L9 24z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top">Blade Room</a>
+  <nav aria-label="Main">
+    <a href="#prices">Prices</a>
+    <a href="#team">Barbers</a>
+    <a href="#visit">Visit</a>
+    <a href="#owner">Owner view</a>
+  </nav>
+  <a class="btn sm" href="#book">Book now</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="pole" aria-hidden="true"><i></i></div>
+      <h1>Sharp cuts.<br>No waiting.</h1>
+      <p class="sub">Pick your barber and a free time right here. It takes less than a minute, and you get a reminder code to show at the chair.</p>
+      <ul class="facts">
+        <li><b>1 min</b><span>to book online</span></li>
+        <li><b>3</b><span>chairs, open 7 days</span></li>
+        <li><b>40</b><span>minutes per cut</span></li>
+      </ul>
+      <p class="demo">Demo site with sample content. Built by Nazar Naumov.</p>
+    </div>
+
+    <section class="book" id="book" aria-label="Online booking">
+      <ol class="stepper" id="stepper">
+        <li class="on">Service</li><li>Barber</li><li>Time</li><li>You</li>
+      </ol>
+
+      <div class="pane" data-step="0">
+        <h2>What are we doing today?</h2>
+        <div class="opts" id="services"></div>
+      </div>
+
+      <div class="pane" data-step="1" hidden>
+        <h2>Choose your barber</h2>
+        <div class="opts barbers" id="barbers"></div>
+      </div>
+
+      <div class="pane" data-step="2" hidden>
+        <h2>Pick a day and time</h2>
+        <div class="days" id="days" role="listbox" aria-label="Day"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <div class="pane" data-step="3" hidden>
+        <h2>Almost done</h2>
+        <form id="who" novalidate>
+          <label>Name<input id="b-name" autocomplete="name" required></label>
+          <label>Phone<input id="b-phone" type="tel" autocomplete="tel" required placeholder="+47 400 00 000"></label>
+          <label>Note for the barber (optional)<input id="b-note" placeholder="e.g. keep it long on top"></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn wide" type="submit">Confirm booking</button>
+        </form>
+      </div>
+
+      <div class="pane done" data-step="4" hidden>
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>You're booked!</h2>
+        <p id="confirm"></p>
+        <p class="code">Booking code <b id="code"></b></p>
+        <button class="btn line wide" type="button" id="again">Book another</button>
+      </div>
+
+      <footer class="sum" id="sum">
+        <div id="sum-text">Nothing picked yet</div>
+        <div class="nav-btns">
+          <button class="btn line sm" type="button" id="back" hidden>Back</button>
+          <button class="btn sm" type="button" id="next" disabled>Next</button>
+        </div>
+      </footer>
+    </section>
+  </section>
+
+  <section class="band dark" id="prices">
+    <div class="wrap">
+      <h2>Prices</h2>
+      <div class="menu" id="menu"></div>
+    </div>
+  </section>
+
+  <section class="band" id="team">
+    <div class="wrap">
+      <h2>The barbers</h2>
+      <div class="team" id="team-list"></div>
+    </div>
+  </section>
+
+  <section class="band red" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Visit us</h2>
+        <p class="big">Storgata 1, Oslo</p>
+        <p>Two minutes from the tram stop. Walk-ins welcome when a chair is free, but booking is always faster.</p>
+      </div>
+      <table class="hours">
+        <tbody id="hours"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="owner">
+    <div class="wrap">
+      <div class="owner-head">
+        <div>
+          <h2>Owner view</h2>
+          <p>This is what the shop owner sees: every booking, by day and barber. Bookings you make above show up here.</p>
+        </div>
+        <button class="btn line sm" type="button" id="clear">Clear my test bookings</button>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Blade Room. Demo project.</span>
+  <span>Design and code: Nazar Naumov</span>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
